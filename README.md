@@ -121,6 +121,8 @@ wsl --install -d Ubuntu-24.04
 
 SSH 키는 `C:\Users\techjuice\Documents\dev\.ssh`에 저장되어 모든 WSL 인스턴스가 공유합니다.
 
+> `setup.sh`, `ssh-setup.sh`, `claude-config.sh`는 Windows 경로가 `/mnt/c/Users/techjuice`로 고정되어 있으며, 이 경로가 없으면 바로 종료합니다.
+
 - **최초 설치 시**: setup.sh가 자동으로 키를 생성하고 공개키를 출력합니다. 출력된 공개키를 GitHub에 등록하세요.
 - **재설치 시**: Windows 경로에 키가 있으면 setup.sh가 자동으로 복원합니다. 별도 작업 불필요.
 - **인스턴스 복제 시**: setup.sh는 이미 실행된 상태이므로 `ssh-setup.sh`로 SSH 키만 별도 설정합니다.
@@ -763,6 +765,7 @@ Ubuntu (각 인스턴스)
     │   ├── dev-tools.sh         # 개발 도구 설치 (선택)
     │   ├── ssh-setup.sh         # SSH 키 설정 (복제 인스턴스용)
     │   ├── claude-config.sh     # Claude Code 설정 백업/복원
+    │   ├── CLAUDE.md            # Claude Code용 저장소 안내
     │   └── README.md
     ├── .oh-my-zsh/              # Oh My Zsh
     │   └── custom/
